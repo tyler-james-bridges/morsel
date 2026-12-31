@@ -6,10 +6,20 @@ for (const width of [390, 1280]) {
     await page.route("**/api/feed**", (route) =>
       route.fulfill({ json: { recipes: [], nextCursor: null } }),
     );
+    await page.route("**/api/creators/top", (route) =>
+      route.fulfill({ json: [] }),
+    );
     await page.goto("/");
     const world = page.locator("#cookbook");
     const click = (name: string) =>
       world.getByRole("button", { name, exact: true }).click();
+    await world
+      .getByRole("combobox", { name: "Collection" })
+      .selectOption("My cards");
+    await expect(world.getByText("0 results")).toBeVisible();
+    await world
+      .getByRole("combobox", { name: "Collection" })
+      .selectOption("Starters");
     await click("Map");
     await click("● Puebla");
     await expect(world.getByText("1 result")).toBeVisible();

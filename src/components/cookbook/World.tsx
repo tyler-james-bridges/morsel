@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import {
   agency,
   Card,
@@ -23,6 +23,7 @@ const empty: Book = { cards: [], bookmarks: [], progress: {} };
 const key = "morsel.cookbook.v1";
 
 export default function World() {
+  const snapshot = useRef<string | null>(null);
   const [book, setBook] = useState<Book>(empty);
   const [error, setError] = useState("");
   const [mine, setMine] = useState(false);
@@ -36,6 +37,13 @@ export default function World() {
       const stored = localStorage.getItem(key);
       if (stored) {
         const data = JSON.parse(stored);
+        if (
+          !Array.isArray(data?.cards) ||
+          !Array.isArray(data?.bookmarks) ||
+          !data.progress
+        )
+          throw new Error();
+        snapshot.current = stored;
         queueMicrotask(() => setBook(data));
       }
     } catch {
@@ -46,7 +54,15 @@ export default function World() {
     const next = { ...book, ...patch };
     setBook(next);
     try {
-      localStorage.setItem(key, JSON.stringify(next));
+      if (localStorage.getItem(key) !== snapshot.current) {
+        setError(
+          "The saved cookbook changed in another tab or could not be read. Download new cards and refresh before saving.",
+        );
+        return;
+      }
+      const serialized = JSON.stringify(next);
+      localStorage.setItem(key, serialized);
+      snapshot.current = serialized;
       setError("");
     } catch {
       setError(
@@ -223,9 +239,28 @@ export default function World() {
           </div>
           {map && (
             <div className={styles.map} aria-label="Map of starter kitchens">
+              <div
+                className="flex justify-around pt-3 font-mono text-xs text-ink-2"
+                aria-hidden="true"
+              >
+                <span>120° W</span>
+                <span>0°</span>
+                <span>120° E</span>
+              </div>
+              <div className="absolute top-1/2 w-full border-t border-dashed border-accent/50 text-center text-xs text-accent">
+                Equator
+              </div>
               {places.map((p) => (
                 <button
                   key={p.name}
+                  title={
+                    p.name +
+                    " · " +
+                    p.lat +
+                    "° N, " +
+                    Math.abs(p.lon) +
+                    (p.lon < 0 ? "° W" : "° E")
+                  }
                   aria-pressed={place === p.name}
                   style={{
                     left: (p.lon + 180) / 3.6 + "%",
