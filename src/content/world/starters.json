@@ -1,0 +1,362 @@
+[
+  {
+    "id": "banana-fritters",
+    "name": "Banana fritters",
+    "cook": "Lina Reyes",
+    "place": "Cebu City",
+    "country": "Philippines",
+    "subtitle": "Sliced saba in a crisp jacket",
+    "time": "20 min",
+    "story": "On rainy afternoons Lina sets a plate by the kitchen window. Her father liked to see the fruit inside each fritter, so she still cuts the bananas lengthwise and leaves them whole.",
+    "steps": [
+      [
+        "Slice, don’t mash",
+        "2 ripe saba bananas",
+        "Peel the bananas. Cut each lengthwise into three flat slices. Keep the slices intact so there is fruit in every bite.",
+        "Three long slices with flat faces."
+      ],
+      [
+        "Coat each slice",
+        "⅓ cup flour · pinch of salt · ¼ cup water",
+        "Whisk the flour, salt and water until smooth. Dip each slice, then lift it so excess batter drips back into the bowl.",
+        "A thin coat still shows the banana’s outline."
+      ],
+      [
+        "Fry until golden",
+        "Neutral oil, enough for a shallow layer",
+        "Heat the oil over medium heat. Lower slices in gently, in batches. Turn once the underside is golden, about 2 minutes per side. Drain and cool slightly.",
+        "Golden edges and a crisp, set surface."
+      ]
+    ]
+  },
+  {
+    "id": "bean-tostadas",
+    "name": "Bean tostadas",
+    "cook": "Inés Luna",
+    "place": "Puebla",
+    "country": "Mexico",
+    "subtitle": "Warm beans on toasted corn",
+    "time": "15 min",
+    "story": "Inés keeps yesterday’s beans for a late lunch with her sister. She warms just enough to cover two tostadas, then puts the toppings on the table so each can finish her own.",
+    "steps": [
+      [
+        "Warm the beans",
+        "½ cup cooked pinto beans · 1 tbsp water",
+        "Warm the beans with water in a small pan. Press with a spoon until spreadable.",
+        "The spoon leaves a track."
+      ],
+      [
+        "Build two tostadas",
+        "2 crisp corn tostadas",
+        "Spread warm beans to the edge of each tostada.",
+        "A thin, even blanket of beans."
+      ],
+      [
+        "Finish at the table",
+        "¼ cup shredded lettuce · ½ lime",
+        "Scatter the lettuce over the beans and squeeze lime on just before eating.",
+        "Bright green leaves against the beans."
+      ]
+    ]
+  },
+  {
+    "id": "chicken-adobo",
+    "name": "Chicken adobo",
+    "cook": "Lina Reyes",
+    "place": "Cebu City",
+    "country": "Philippines",
+    "time": "45 min",
+    "subtitle": "Chicken thighs in a soy and vinegar glaze",
+    "story": "Dad always saved the last spoonful of sauce for his rice. I make sure there’s extra.",
+    "steps": [
+      [
+        "Brown the chicken",
+        "4 chicken thighs",
+        "Pat the thighs dry. Lay them skin-side down in a skillet over medium heat. Once golden and easy to lift, turn them over.",
+        "Golden skin releases easily."
+      ],
+      [
+        "Braise gently",
+        "4 tbsp soy sauce · 4 tbsp cane vinegar · 180 ml water · 8 cloves crushed garlic · 1 tsp black peppercorns · 2 bay leaves",
+        "Add the crushed garlic, soy sauce, vinegar, water, bay and pepper. Bring to a boil. Cover and simmer gently until the thickest part of each thigh reaches 165°F (74°C), away from bone.",
+        "Check every thigh with a food thermometer."
+      ],
+      [
+        "Reduce the sauce",
+        "Braising liquid",
+        "Move the cooked chicken to a plate. Simmer the sauce uncovered, stirring occasionally. Coat the thighs in the glaze and serve over rice.",
+        "The glaze coats the chicken."
+      ]
+    ]
+  },
+  {
+    "id": "finadene",
+    "name": "Fina’denne’",
+    "cook": "Ana Cruz",
+    "place": "Hagåtña",
+    "country": "Guam",
+    "subtitle": "A CHamoru dipping sauce with lemon and chile",
+    "time": "10 min",
+    "story": "My brother Nico spoons all the onions onto his rice before anyone else sits down. Now I chop a little extra and give him his own saucer.",
+    "steps": [
+      [
+        "Start with the onion",
+        "2 tbsp finely diced white onion · 2 tbsp fresh lemon juice",
+        "Put the onion in a small bowl and pour the lemon juice over it. Leave it for 5 minutes while you prep the chile.",
+        "The edges of the onion turn translucent."
+      ],
+      [
+        "Slice the chile",
+        "1 small red hot chile",
+        "Trim the stem. Slice the chile into thin rings and stir them into the onion. Wash your hands after handling the chile.",
+        "The rings separate in the lemon juice."
+      ],
+      [
+        "Stir and spoon",
+        "3 tbsp soy sauce · 1 tbsp thinly sliced scallion",
+        "Mix in the soy sauce and scallion. Stir from the bottom before each spoonful so everyone gets some onion. Makes about ½ cup.",
+        "Red rings and green scallion float on the dark sauce."
+      ]
+    ]
+  },
+  {
+    "id": "pico-de-gallo",
+    "name": "Pico de gallo",
+    "cook": "Luz Rivera",
+    "place": "Tucson, Arizona",
+    "country": "USA",
+    "subtitle": "Fresh tomato salsa with lime and jalapeño",
+    "time": "15 min",
+    "story": "My aunt hands me one tortilla chip when I start chopping. If I can get a little of everything on the tip, the salsa is ready for our tostadas.",
+    "steps": [
+      [
+        "Soften the onion",
+        "¼ cup minced white onion · 1 tbsp lime juice · ¼ tsp fine salt",
+        "Stir the onion, lime juice and salt together in a bowl. Let the onion sit while you cut the tomatoes.",
+        "The onion glistens and the salt dissolves."
+      ],
+      [
+        "Dice the tomatoes",
+        "3 ripe Roma tomatoes",
+        "Core the tomatoes and cut them into ¼-inch cubes. Fold them into the onion with the juice from the cutting board.",
+        "You can scoop several pieces onto a teaspoon."
+      ],
+      [
+        "Fold in the greens",
+        "1 tbsp minced jalapeño · ¼ cup chopped cilantro",
+        "Add the jalapeño and cilantro. Toss gently and let the salsa stand for 5 minutes. Lift it out with a slotted spoon for crisp tostadas. Makes about 2 cups.",
+        "The tomatoes hold their shape and a little juice collects underneath."
+      ]
+    ]
+  },
+  {
+    "id": "onigiri",
+    "name": "Onigiri",
+    "cook": "Nao Mori",
+    "place": "Kyoto",
+    "country": "Japan",
+    "subtitle": "Rice triangles with a pickled plum center",
+    "time": "10 min",
+    "story": "My daughter likes to wrap her own onigiri. She holds a strip of nori to her ear and bends it to see if it still crackles.",
+    "steps": [
+      [
+        "Split the plum",
+        "1 large umeboshi (pickled plum)",
+        "Remove and discard the pit. Chop the flesh to a paste and divide it into two small mounds.",
+        "The paste holds together on the tip of a spoon."
+      ],
+      [
+        "Shape two triangles",
+        "200 g freshly cooked Japanese short-grain rice · pinch of fine salt",
+        "When the rice is warm enough to handle, use clean, damp hands to divide it in half. Tuck a mound of plum into each center. Close the rice over it, sprinkle with salt and cup gently into triangles.",
+        "The plum is hidden and individual grains are still visible."
+      ],
+      [
+        "Wrap at the table",
+        "½ sheet toasted nori",
+        "Cut the nori into two strips. Fold one strip around the base of each triangle and eat both onigiri right away.",
+        "Each strip bends at the base and stays crisp at the tips."
+      ]
+    ]
+  },
+  {
+    "id": "cucumber-raita",
+    "name": "Cucumber raita",
+    "cook": "Kavya Rao",
+    "place": "Bengaluru",
+    "country": "India",
+    "subtitle": "Cold yogurt with cucumber, mint and toasted cumin",
+    "time": "10 min",
+    "story": "I used to grate the cucumber straight into the yogurt. Dad asked for little cubes one Sunday so he could hear the crunch over lunch. I’ve diced it ever since.",
+    "steps": [
+      [
+        "Toast the cumin",
+        "½ tsp cumin seeds",
+        "Stir the seeds in a dry skillet over medium heat for about 1 minute. Tip them onto a plate, cool briefly and crush with the back of a spoon.",
+        "The seeds smell nutty and turn a shade darker."
+      ],
+      [
+        "Whisk the yogurt",
+        "1 cup cold plain yogurt · ¼ tsp fine salt",
+        "Whisk the yogurt and salt in a serving bowl until smooth. Stir in half the crushed cumin.",
+        "A spoonful falls back into the bowl in a thick ribbon."
+      ],
+      [
+        "Add the crunch",
+        "¾ cup finely diced cucumber · 1 tbsp chopped mint",
+        "Fold in the cucumber and mint just before serving. Scatter the remaining cumin on top. Serves four as a side.",
+        "Each spoonful has cubes of cucumber coated in yogurt."
+      ]
+    ]
+  },
+  {
+    "id": "bruschetta",
+    "name": "Bruschetta",
+    "cook": "Paolo Serra",
+    "place": "Florence",
+    "country": "Italy",
+    "subtitle": "Garlic toast piled with ripe tomatoes and basil",
+    "time": "15 min",
+    "story": "My mother gives the cook the heel of the loaf. It’s the piece I use to mop up the tomato juice once the other slices are on the table.",
+    "steps": [
+      [
+        "Dress the tomatoes",
+        "2 ripe medium tomatoes · 1 tbsp extra virgin olive oil · ¼ tsp fine salt",
+        "Core the tomatoes and cut them into small cubes. Stir them with the oil and salt in a bowl. Let them sit while you toast the bread.",
+        "A rosy dressing forms at the bottom of the bowl."
+      ],
+      [
+        "Toast both sides",
+        "4 slices rustic bread, ½ inch thick · 1 garlic clove",
+        "Toast the slices in a dry skillet over medium heat for 2 to 3 minutes per side. Peel and halve the garlic. Rub its cut side once over each warm toast.",
+        "The rough, golden surface catches a thin layer of garlic."
+      ],
+      [
+        "Top just before eating",
+        "6 fresh basil leaves",
+        "Tear the basil into the tomatoes. Divide the topping among the four toasts with a slotted spoon and serve immediately.",
+        "The edges still crunch when you take a bite."
+      ]
+    ]
+  },
+  {
+    "id": "mango-lassi",
+    "name": "Mango lassi",
+    "cook": "Simran Kaur",
+    "place": "Amritsar",
+    "country": "India",
+    "subtitle": "A chilled mango and yogurt drink with cardamom",
+    "time": "5 min",
+    "story": "My sister and I used to argue over the froth. Now I fill both glasses halfway before I go back to the first one.",
+    "steps": [
+      [
+        "Purée the mango",
+        "1 cup chilled ripe mango cubes · ¼ cup cold milk",
+        "Put the mango and milk in a blender. Cover and blend until the fruit breaks down, about 20 seconds.",
+        "The purée is smooth with no visible chunks."
+      ],
+      [
+        "Blend in the yogurt",
+        "1 cup cold plain yogurt · 2 tsp sugar",
+        "Add the yogurt and sugar. Cover and blend for another 15 seconds, just until frothy.",
+        "A band of fine bubbles forms across the surface."
+      ],
+      [
+        "Divide the froth",
+        "⅛ tsp ground cardamom",
+        "Pour a little into each of two glasses, then divide the rest evenly. Dust both with cardamom and serve cold.",
+        "Both glasses have a cap of pale foam."
+      ]
+    ]
+  },
+  {
+    "id": "greek-salad",
+    "name": "Greek salad",
+    "cook": "Eleni Pappas",
+    "place": "Chania",
+    "country": "Greece",
+    "subtitle": "Tomato, cucumber and olives under a slab of feta",
+    "time": "10 min",
+    "story": "My grandfather always asked for the wide blue bowl. With the salad spread out, everyone could reach the tomato juice with a piece of bread.",
+    "steps": [
+      [
+        "Cut into a wide bowl",
+        "2 large ripe tomatoes · 1 small cucumber · ⅛ tsp fine salt",
+        "Core and cut the tomatoes into wedges over a wide bowl to catch the juices. Slice the cucumber into half-moons. Add it with the salt and toss.",
+        "The cucumber and tomato pieces are big enough to spear with a fork."
+      ],
+      [
+        "Dress the vegetables",
+        "¼ red onion · 10 pitted Kalamata olives · 1 tbsp red wine vinegar · 2 tbsp extra virgin olive oil",
+        "Slice the onion thinly and pull the layers apart. Add it with the olives, vinegar and oil. Turn everything over with two spoons.",
+        "The onion curls are glossy and evenly scattered."
+      ],
+      [
+        "Finish with feta",
+        "100 g feta in one piece · ½ tsp dried oregano",
+        "Set the feta on the vegetables. Rub the oregano between your fingers over the cheese. Break the feta at the table to serve two.",
+        "The feta rests on top with the edges still intact."
+      ]
+    ]
+  },
+  {
+    "id": "pao-de-queijo",
+    "name": "Pão de queijo",
+    "cook": "Bia Costa",
+    "place": "Belo Horizonte",
+    "country": "Brazil",
+    "subtitle": "Little cheese breads with a chewy center",
+    "time": "40 min",
+    "story": "When I was little, Dad pulled a stool up to the oven window so I could see the breads puff. We still guess which one will get tallest.",
+    "steps": [
+      [
+        "Heat the oven",
+        "1 tsp neutral oil for the pan",
+        "Heat the oven to 400°F (205°C). Brush six standard muffin cups with the oil, including the sides.",
+        "Each cup has a thin sheen of oil all the way up."
+      ],
+      [
+        "Blend the batter",
+        "½ cup milk · 1 large egg · 2 tbsp neutral oil · 1 cup tapioca starch · ¼ tsp fine salt",
+        "Put the milk, egg and oil in a blender, then add the starch and salt. Cover and blend for 30 seconds. Stop and scrape down the sides, then blend until smooth.",
+        "The batter pours in a steady stream without dry clumps."
+      ],
+      [
+        "Add cheese and bake",
+        "½ cup grated Parmesan · ¼ cup shredded low-moisture mozzarella",
+        "Pulse in the cheeses. Divide the batter among the six cups. Bake for 20 to 25 minutes until puffed, golden and set inside. Cool for 5 minutes in the pan, then lift out and serve warm.",
+        "A split roll has a springy center without wet batter."
+      ]
+    ]
+  },
+  {
+    "id": "hummus",
+    "name": "Hummus",
+    "cook": "Rami Hanna",
+    "place": "Beirut",
+    "country": "Lebanon",
+    "subtitle": "Lemony chickpeas whipped with tahini and garlic",
+    "time": "10 min",
+    "story": "My niece takes the biggest spoon in the drawer to make a spiral in the hummus. She pours the oil at one end and watches how far it travels.",
+    "steps": [
+      [
+        "Whip the tahini",
+        "¼ cup tahini · 3 tbsp lemon juice · 1 small garlic clove · ½ tsp fine salt",
+        "Peel and mince the garlic. Blend it with the tahini, lemon juice and salt in a food processor for 30 seconds. Stop and scrape down the bowl.",
+        "The tahini thickens and turns pale."
+      ],
+      [
+        "Blend the chickpeas",
+        "1½ cups drained cooked chickpeas · 3 tbsp ice water",
+        "Add the chickpeas and run the processor for 2 minutes. Drizzle the ice water through the feed tube a spoonful at a time while it runs.",
+        "The hummus moves in smooth folds around the blade."
+      ],
+      [
+        "Draw a spiral",
+        "1 tbsp extra virgin olive oil · 1 tbsp chopped parsley",
+        "Spread the hummus on a plate. Turn the plate under the back of a spoon to make a spiral. Drizzle oil into the groove and scatter the parsley over it. Serves four as a dip.",
+        "The groove holds its shape and catches the oil."
+      ]
+    ]
+  }
+]

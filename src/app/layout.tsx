@@ -28,7 +28,7 @@ const jetbrains = JetBrains_Mono({
 
 export const metadata: Metadata = {
   title: "Morsel",
-  description: "Recipes worth paying for",
+  description: "Explore the World cookbook, save private recipe cards and discover independent cooks.",
 };
 
 export default function RootLayout({

@@ -1,5 +1,6 @@
 "use client";
 
+import World from "@/components/cookbook/World";
 import { useEffect, useState, useCallback } from "react";
 import Link from "next/link";
 import FeedTabs from "@/components/FeedTabs";
@@ -119,6 +120,7 @@ export default function Home() {
 
   return (
     <div className="min-h-screen">
+      <World />
       {/* Hero — editorial masthead */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-[30px] pb-11">
         {/* Issue line */}
@@ -132,11 +134,11 @@ export default function Home() {
         </div>
 
         <div className="max-w-3xl">
-          <h1 className="display display-tight text-[clamp(46px,7.5vw,92px)] mb-[26px] leading-[0.9]">
+          <h2 className="display display-tight text-[clamp(46px,7.5vw,92px)] mb-[26px] leading-[0.9]">
             Recipes worth{" "}
             <span className="knockout">paying</span>{" "}
             for.
-          </h1>
+          </h2>
           <p className="text-[18.5px] text-ink-2 max-w-[480px] mb-[30px] leading-relaxed">
             A marketplace where great cooks publish their best work and get paid directly — a few cents in USDC, no subscription, no ads. Read by people{" "}
             <span className="text-ink font-semibold">and</span> machines.
