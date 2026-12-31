@@ -1,0 +1,112 @@
+.world {
+  max-width: 80rem;
+  margin: auto;
+  padding: 2rem clamp(1rem, 3vw, 2rem) 3rem;
+  scroll-margin-top: 4rem;
+  overflow-wrap: anywhere;
+}
+.world h1 {
+  font-size: clamp(2.65rem, 7.5vw, 6rem);
+  line-height: 1;
+  margin: 2rem 0 1rem;
+  color: var(--color-accent-deep);
+}
+.world h2,
+.world h3 {
+  font: 700 2rem/1.1 var(--font-display);
+  margin: 1rem 0;
+}
+.world h2 {
+  font-size: clamp(2rem, 5vw, 4rem);
+}
+.world p {
+  margin: 0.7rem 0;
+  max-width: 65ch;
+  font-size: 1.125rem;
+}
+.world a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  color: var(--color-accent-deep);
+  font-weight: 600;
+}
+.world button,
+.world summary {
+  cursor: pointer;
+  font-weight: 600;
+  padding: 0.65rem 0.9rem;
+  min-height: 44px;
+  border-radius: 2rem;
+  border: 1px solid var(--color-accent);
+  color: var(--color-accent-deep);
+}
+.world summary {
+  border: none;
+  padding-left: 0;
+}
+.world button:is(:hover, [aria-pressed="true"], .primary) {
+  background: var(--color-accent);
+  color: white;
+}
+.world button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.world :is(input, select, textarea) {
+  display: block;
+  min-width: 0;
+  width: 100%;
+  background: var(--color-card);
+  border: 1px solid var(--color-ink-3);
+  padding: 0.85rem;
+  border-radius: 6px;
+}
+.world details {
+  margin: 1rem 0;
+  border-block: 1px solid var(--color-ink-4);
+  padding: 0.5rem 0;
+}
+.tile {
+  border: 1px solid var(--color-ink-4);
+  background: var(--color-card);
+  padding: 1.4rem;
+  border-top: 5px solid var(--color-accent);
+  border-radius: 6px;
+}
+.tile h3 button {
+  color: inherit;
+  text-align: left;
+  border: 0;
+  padding: 0;
+  border-radius: 0;
+}
+.tile h3 button:hover {
+  background: transparent;
+  color: var(--color-accent);
+  text-decoration: underline;
+}
+.tile small {
+  font: bold 0.8rem var(--font-mono);
+}
+.map {
+  position: relative;
+  height: clamp(190px, 30vw, 320px);
+  background-color: #dfe9db;
+  background-image:
+    linear-gradient(#386b4c24 1px, transparent 1px),
+    linear-gradient(90deg, #386b4c24 1px, transparent 1px);
+  background-size: 8.333% 16.666%;
+  margin-bottom: 1rem;
+}
+.map button {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+  background: var(--color-card);
+  padding: 0.5rem;
+}
+.map small {
+  position: absolute;
+  bottom: 1rem;
+  left: 1rem;
+}
