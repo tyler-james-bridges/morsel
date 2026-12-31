@@ -10,15 +10,48 @@ export default function CardEditor({
   save: (card: Card) => void;
   cancel: () => void;
 }) {
+  const [review, setReview] = useState<Card>();
   const [error, setError] = useState("");
   const [paste, setPaste] = useState("");
   function receive(text: string) {
     try {
-      save(importCard(text));
+      setReview(importCard(text));
     } catch {
       setError("Choose a valid Morsel JSON card under 200 KB.");
     }
   }
+  if (review)
+    return (
+      <section>
+        <h2>Review card</h2>
+        <h3>{review.title}</h3>
+        <p>
+          {review.place} · {review.source}
+        </p>
+        {review.credits.map((credit, i) => (
+          <p key={i}>
+            {credit.cook} {credit.change}
+          </p>
+        ))}
+        <ul>
+          {review.ingredients.map((line, i) => (
+            <li key={i}>{line}</li>
+          ))}
+        </ul>
+        <ol>
+          {review.steps.map((line, i) => (
+            <li key={i}>
+              {i + 1}. {line}
+            </li>
+          ))}
+        </ol>
+        <p>{review.tips}</p>
+        <button onClick={() => setReview(undefined)}>Cancel</button>
+        <button className="primary" onClick={() => save(review)}>
+          Save private copy
+        </button>
+      </section>
+    );
   return (
     <div>
       <button onClick={cancel}>← Cancel</button>
@@ -63,18 +96,33 @@ export default function CardEditor({
               .map((x) => x.trim())
               .filter(Boolean);
           try {
+            if (
+              parent &&
+              lines("steps").join(" ") === parent.steps.join(" ") &&
+              lines("ingredients").join(" ") === parent.ingredients.join(" ")
+            ) {
+              setError("Change an ingredient or step to make your version.");
+              return;
+            }
             save(
               readCard({
                 title: get("title"),
+                origin: parent?.origin,
                 place: get("place"),
                 source: get("source"),
-                servings: Number(get("servings")),
+                servings:
+                  parent?.servings === null ? null : Number(get("servings")),
                 ingredients: lines("ingredients"),
                 steps: lines("steps"),
                 tips: get("tips"),
                 credits: [
                   ...(parent?.credits ?? []),
-                  { cook: get("cook"), change: get("change") },
+                  {
+                    cook: get("cook"),
+                    change: get("change"),
+                    title: get("title"),
+                    place: get("place"),
+                  },
                 ],
               }),
             );
@@ -106,17 +154,19 @@ export default function CardEditor({
             defaultValue={parent?.source}
           />
         </label>
-        <label>
-          Servings
-          <input
-            name="servings"
-            type="number"
-            min="1"
-            max="999"
-            required
-            defaultValue={parent?.servings ?? 2}
-          />
-        </label>
+        {parent?.servings !== null && (
+          <label>
+            Servings
+            <input
+              name="servings"
+              type="number"
+              min="1"
+              max="999"
+              required
+              defaultValue={parent?.servings ?? 2}
+            />
+          </label>
+        )}
         {parent && (
           <label>
             What changed?

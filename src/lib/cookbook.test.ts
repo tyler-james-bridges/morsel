@@ -48,3 +48,54 @@ it("rejects malformed imports", () => {
       importCard(JSON.stringify({ ...sample, format: "morsel-1", ...patch })),
     ).toThrow();
 });
+
+import { catalog, starters, adoboAmounts } from "./cookbook";
+import { existsSync } from "node:fs";
+it("has 206 distinct public credits and 12 complete illustrated starters", () => {
+  expect(new Set(catalog.map((d) => d.id)).size).toBe(206);
+  expect(
+    catalog.filter(
+      (d) =>
+        d.id.startsWith("kt-") &&
+        d.source?.startsWith("Kitchen Treasures") &&
+        d.cook,
+    ),
+  ).toHaveLength(194);
+  expect(starters).toHaveLength(12);
+  for (const d of starters) {
+    expect(existsSync("public" + d.art)).toBe(true);
+    expect(d.steps.length).toBeGreaterThan(0);
+    expect(importCard(shareCard(d)).origin).toBe(d.id);
+  }
+  expect(catalog.filter((d) => matches(d, "yogurt"))).toEqual(
+    catalog.filter((d) => matches(d, "yoghurt")),
+  );
+  expect(adoboAmounts(2, true, true)).toContain("90 ml water");
+});
+it("validates Agency family card credits against the chosen ID", () => {
+  const card = {
+    kind: "family",
+    by: "Test",
+    title: "Test",
+    place: "",
+    story: "",
+    ingredients: "Test",
+    steps: ["Test"],
+    source: {
+      recipe: "chicken-adobo",
+      citation: "Morsel starter · Fictional cook",
+    },
+    lineage: [
+      {
+        title: "Chicken adobo",
+        by: "Lina Reyes",
+        place: "Cebu City, Philippines",
+      },
+    ],
+  };
+  const load = () =>
+    importCard(JSON.stringify({ format: "morsel-card-v1", card }));
+  expect(load().origin).toBe("chicken-adobo");
+  card.source.recipe = "kt-115-chicken-adobo";
+  expect(load).toThrow();
+});

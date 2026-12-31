@@ -1,5 +1,18 @@
-import { Card, feedback, scale, shareCard } from "@/lib/cookbook";
-export type Progress = { step: number; servings: number; tips: boolean };
+import {
+  Card,
+  feedback,
+  scale,
+  shareCard,
+  starterInfo,
+  adoboAmounts,
+} from "@/lib/cookbook";
+export type Progress = {
+  step: number;
+  servings: number;
+  tips: boolean;
+  rice?: boolean;
+  crispy?: boolean;
+};
 
 function download(card: Card) {
   const url = URL.createObjectURL(
@@ -23,43 +36,85 @@ export default function Cooking({
   update: (p?: Progress) => void;
   adapt: () => void;
 }) {
-  const progress = current ?? { servings: card.servings, step: 0, tips: false };
+  const progress = current ?? {
+    servings: card.servings ?? 1,
+    step: 0,
+    tips: false,
+  };
   const { step, servings, tips } = progress;
+  const starter = starterInfo.get(card.id);
+  const adobo = card.id === "chicken-adobo";
+  const tip = starter?.steps[step][3] || card.tips;
   const cook = card.credits.at(-1)!.cook;
   return (
     <>
       <p>
         By {cook} · Source {card.source}
       </p>
+      {starter && <p>{starter.story}</p>}
       <div className="grid gap-6 md:grid-cols-2 my-6">
         <section>
           <h3>Ingredients</h3>
-          <div className="flex gap-3 items-center my-3">
-            <button
-              aria-label="Decrease servings"
-              disabled={servings === 1}
-              onClick={() => update({ ...progress, servings: servings - 1 })}
-            >
-              −
-            </button>
-            <span>{servings} servings</span>
-            <button
-              aria-label="Increase servings"
-              disabled={servings === 999}
-              onClick={() => update({ ...progress, servings: servings + 1 })}
-            >
-              +
-            </button>
-          </div>
-          {servings !== card.servings && (
+          {card.servings !== null && (
+            <div className="flex gap-3 items-center my-3">
+              <button
+                aria-label="Decrease servings"
+                disabled={servings === 1}
+                onClick={() => update({ ...progress, servings: servings - 1 })}
+              >
+                −
+              </button>
+              <span>{servings} servings</span>
+              <button
+                aria-label="Increase servings"
+                disabled={servings === (adobo ? 8 : 999)}
+                onClick={() => update({ ...progress, servings: servings + 1 })}
+              >
+                +
+              </button>
+            </div>
+          )}
+          {adobo && (
+            <div className="flex flex-wrap gap-2 my-4">
+              <button
+                aria-pressed={!!progress.rice}
+                onClick={() => update({ ...progress, rice: !progress.rice })}
+              >
+                Rice vinegar
+              </button>
+              <button
+                aria-pressed={!!progress.crispy}
+                onClick={() =>
+                  update({ ...progress, crispy: !progress.crispy })
+                }
+              >
+                Crispy garlic
+              </button>
+              {progress.crispy && (
+                <p>
+                  “I fry thin slices of garlic first, then scatter them over the
+                  rice just before serving. They stay crisp that way.” — Nico
+                  Cruz, Hagåtña, Guam
+                </p>
+              )}
+            </div>
+          )}
+          {!adobo && card.servings !== null && servings !== card.servings && (
             <p>
               Only leading numbers scale. Check other quantities against the
               original {card.servings} servings.
             </p>
           )}
           <ul className="list-disc pl-5">
-            {card.ingredients.map((line, i) => (
-              <li key={i}>{scale(line, servings / card.servings)}</li>
+            {(adobo
+              ? adoboAmounts(servings, progress.rice, progress.crispy)
+              : card.ingredients
+            ).map((line, i) => (
+              <li key={i}>
+                {starter || !card.servings
+                  ? line
+                  : scale(line, servings / card.servings)}
+              </li>
             ))}
           </ul>
         </section>
@@ -68,7 +123,7 @@ export default function Cooking({
             Step {step + 1} of {card.steps.length}
           </h3>
           <p className="text-xl my-5">{card.steps[step]}</p>
-          {card.tips && (
+          {tip && (
             <>
               <button
                 aria-expanded={tips}
@@ -76,7 +131,7 @@ export default function Cooking({
               >
                 {tips ? "Hide tips" : "Show tips"}
               </button>
-              {tips && <p className="whitespace-pre-wrap">{card.tips}</p>}
+              {tips && <p className="whitespace-pre-wrap">{tip}</p>}
             </>
           )}
           <div className="flex gap-2 mt-5">
@@ -111,7 +166,7 @@ export default function Cooking({
         <button onClick={() => download(card)}>Download recipe card</button>
       </details>
       <details>
-        <summary>Other kitchens</summary>
+        <summary>Credit history</summary>
         <ol>
           {card.credits.map((c, i) => (
             <li key={i}>

@@ -21,7 +21,10 @@ for (const width of [390, 1280]) {
       .getByRole("combobox", { name: "Collection" })
       .selectOption("Starters");
     await click("Map");
-    await click("● Puebla");
+    await world
+      .getByRole("button", { name: "Mexico", exact: true })
+      .last()
+      .click();
     await expect(world.getByText("1 result")).toBeVisible();
     await click("Bookmark");
     await click("My cookbook");
@@ -44,10 +47,11 @@ for (const width of [390, 1280]) {
     await click("Make my version");
     await world.getByLabel("Cook to credit").fill("Second cook");
     await world.getByLabel("What changed?").fill("Test change");
+    await world.locator("[name=ingredients]").fill("3 cups yogurt");
     await click("Save to My cookbook");
     await page.reload();
     await expect(world.getByText(/By Second cook/)).toBeVisible();
-    await world.getByText("Other kitchens").click();
+    await world.getByText("Credit history").click();
     await expect(world.getByText("Test cook", { exact: true })).toBeVisible();
     await expect(world.locator("input[readonly]")).toHaveValue(/Second cook/);
     await click("← Browse recipes");
@@ -56,7 +60,7 @@ for (const width of [390, 1280]) {
       await expect(world.getByText(text)).toBeVisible();
     await click("World cookbook");
     const search = world.getByRole("searchbox");
-    await search.fill("yogurt");
+    await search.fill("yogurt Second");
     await search.press("Enter");
     await expect(world.getByText(/By Second cook/)).toBeVisible();
     await world.getByText("Share recipe", { exact: true }).click();
@@ -67,9 +71,52 @@ for (const width of [390, 1280]) {
     await click("Add a recipe or open a shared card");
     await world.getByText("Open a shared card", { exact: true }).click();
     await world.getByLabel("Import file").setInputFiles(file);
+    await click("Save private copy");
     await expect(world.getByText(/By Second cook/)).toBeVisible();
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth),
     ).toBeLessThanOrEqual(width);
   });
 }
+
+test("the two adobos have independent attribution and progress", async ({
+  page,
+}) => {
+  await page.route("**/api/feed**", (r) =>
+    r.fulfill({ json: { recipes: [], nextCursor: null } }),
+  );
+  await page.route("**/api/creators/top", (r) => r.fulfill({ json: [] }));
+  await page.goto("/");
+  const w = page.locator("#cookbook");
+  const click = (name: string) =>
+    w.getByRole("button", { name, exact: true }).click();
+  const search = w.getByRole("searchbox");
+  await search.fill("chicken adobo");
+  await expect(w.getByText("2 results")).toBeVisible();
+  await search.press("Enter");
+  await expect(
+    w.getByRole("link", { name: /Say thanks to Lina/ }),
+  ).toHaveAttribute("href", /\?r=chicken-adobo&view=thanks$/);
+  await click("Decrease servings");
+  await click("Decrease servings");
+  await click("Rice vinegar");
+  await click("Crispy garlic");
+  await click("Next step");
+  await click("Show tips");
+  await click("← Browse recipes");
+  await w.getByRole("button", { name: /Chicken Adobo.*Irene/ }).click();
+  await page.reload();
+  await expect(
+    w.getByRole("link", { name: /Say thanks to Irene/ }),
+  ).toHaveAttribute("href", /\?r=kt-115-chicken-adobo&view=thanks$/);
+  await click("World cookbook");
+  await click("Resume Chicken adobo · Lina Reyes · Step 2");
+  await page.reload();
+  for (const text of [
+    "90 ml water",
+    "2 tbsp rice vinegar",
+    "2 cloves sliced garlic",
+    "Check every thigh with a food thermometer.",
+  ])
+    await expect(w.getByText(text, { exact: true })).toBeVisible();
+});

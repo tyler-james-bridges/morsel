@@ -6,9 +6,13 @@ import {
   complete,
   feedback,
   matches,
-  places,
-  starters,
+  contributor,
+  collection as group,
+  starterInfo,
+  catalog,
 } from "@/lib/cookbook";
+import places from "@/content/world/places.json";
+import Image from "next/image";
 import Cooking, { Progress } from "./Cooking";
 import CardEditor from "./CardEditor";
 import styles from "./world.module.css";
@@ -70,16 +74,22 @@ export default function World() {
       );
     }
   }
-  const dishes = [...starters, ...book.cards];
+  const dishes = [...catalog, ...book.cards];
   const active = dishes.find((d) => d.id === book.selected);
   const saved = (id: string) => book.bookmarks.includes(id);
   const results = dishes.filter(
     (d) =>
-      (!mine || complete(d) || saved(d.id)) &&
-      (!place || d.place === place) &&
-      (!collection || collection === (complete(d) ? "My cards" : "Starters")) &&
+      (!mine || group(d) === "My cards" || saved(d.id)) &&
+      (!place || (d.country || d.place) === place) &&
+      (!collection || collection === group(d)) &&
       matches(d, query),
   );
+  const points = Object.entries(places);
+  function pick(country: string) {
+    setPlace(country === place ? "" : country);
+    setCollection("");
+    setQuery("");
+  }
   function browse(personal: boolean) {
     setMine(personal);
     setQuery("");
@@ -111,14 +121,16 @@ export default function World() {
   }
   return (
     <section className={styles.world} id="cookbook">
-      <div className="flex flex-wrap gap-2 justify-between items-center border-b-2 pb-3">
+      <div className="flex flex-wrap gap-2 items-center pb-1">
         <button aria-pressed={!mine} onClick={() => browse(false)}>
           World cookbook
         </button>
         <button aria-pressed={mine} onClick={() => browse(true)}>
           My cookbook
         </button>
-        <a href="#feed">Marketplace ↓</a>
+        <a className="ml-auto" href="#feed">
+          Marketplace ↓
+        </a>
       </div>
       {error && <p role="alert">{error}</p>}
       {editing ? (
@@ -137,9 +149,56 @@ export default function World() {
       ) : active ? (
         <article>
           <button onClick={() => open()}>← Browse recipes</button>
+          {active.art && (
+            <Image
+              src={active.art}
+              alt=""
+              width={240}
+              height={180}
+              unoptimized
+              className="mt-4 rounded-2xl object-cover h-44 w-64"
+            />
+          )}
           <h2>{active.title}</h2>
           <p>{active.place}</p>
           {bookmark(active.id)}
+          {active.origin && (
+            <div className="flex gap-4 flex-wrap mt-5">
+              <a
+                href={contributor(active.origin, "browse")}
+                target="_blank"
+                rel="noreferrer"
+              >
+                Other kitchens ↗
+              </a>
+              {active.id === active.origin ? (
+                <a
+                  href={contributor(active.id, "thanks")}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Say thanks to {active.cook} ↗
+                </a>
+              ) : (
+                <a
+                  href={contributor(active.origin, "share")}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Share my version for review ↗
+                </a>
+              )}
+              {!complete(active) && (
+                <a
+                  href={contributor(active.id, "claim")}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  Claim credit ↗
+                </a>
+              )}
+            </div>
+          )}
           {complete(active) ? (
             <Cooking
               card={active}
@@ -154,35 +213,71 @@ export default function World() {
             />
           ) : (
             <p className="my-6">
-              This starter is listed in the Agency release notes.{" "}
-              <a href={agency}>Open Morsel on Agency</a> and search for{" "}
-              {active.title} to cook it.
+              By {active.cook} · {active.source}
+              <br />
+              For ingredients and steps,{" "}
+              <a href={agency} target="_blank" rel="noreferrer">
+                open Morsel on Agency
+              </a>{" "}
+              and ask for “{active.title}” by {active.cook}.<br />
+              <code>Open #{active.id}</code>
             </p>
           )}
         </article>
       ) : (
         <>
-          <h1 className="display display-tight">
-            {mine ? "My cookbook" : "World cookbook"}
-          </h1>
-          {mine ? (
-            <>
-              <p>
-                Cards and bookmarks stay in this browser. Anyone using this
-                browser profile can see them.
-              </p>
-              <button className="primary" onClick={() => setEditing(true)}>
-                Add a recipe or open a shared card
-              </button>
-            </>
-          ) : (
-            <p>
-              Explore 194 illustrated family recipes from Kitchen Treasures and
-              12 starters <a href={agency}>on Agency ↗</a>. Browse three starter
-              listings here or cook from your own cards.
-            </p>
+          <div className={styles.arrival} data-expanded={map || mine}>
+            <div>
+              <h1 className="display display-tight">
+                {mine ? "My cookbook" : "World cookbook"}
+              </h1>
+              {mine ? (
+                <>
+                  <p>
+                    Cards and bookmarks stay in this browser. Anyone using this
+                    browser profile can see them.
+                  </p>
+                  <button className="primary" onClick={() => setEditing(true)}>
+                    Add a recipe or open a shared card
+                  </button>
+                </>
+              ) : (
+                <p>Pick a dish for step-by-step help.</p>
+              )}
+            </div>
+            {!mine && (
+              <div className={styles.map} aria-label="Map of starter kitchens">
+                {points.map(([country, [lon, lat]]) => (
+                  <button
+                    key={country}
+                    aria-label={country}
+                    title={country}
+                    aria-pressed={country === place}
+                    onClick={() => pick(country)}
+                    style={{
+                      left: 50 + lon / 3.6 + "%",
+                      top: ((143 - (lat * 600) / 360) / 245) * 100 + "%",
+                    }}
+                  />
+                ))}
+              </div>
+            )}
+          </div>
+          {map && !mine && (
+            <div className="flex gap-2 flex-wrap my-4">
+              {points.map(([country]) => (
+                <button
+                  key={country}
+                  aria-pressed={country === place}
+                  onClick={() => pick(country)}
+                >
+                  {country}
+                </button>
+              ))}
+            </div>
           )}
-          {book.cards
+          {dishes
+            .filter(complete)
             .filter((c) => book.progress[c.id])
             .map((c) => (
               <button key={c.id} onClick={() => open(c.id)}>
@@ -190,9 +285,10 @@ export default function World() {
                 {book.progress[c.id].step + 1}
               </button>
             ))}
-          <div className="grid gap-2 md:grid-cols-[2fr_1fr_1fr] my-5">
+          <div className="grid grid-cols-2 gap-2 md:grid-cols-[2fr_1fr_1fr] my-3">
             <input
               type="search"
+              className="col-span-2 md:col-span-1"
               aria-label="Search recipes"
               placeholder="Search by dish, ingredient or cook"
               value={query}
@@ -212,7 +308,14 @@ export default function World() {
               onChange={(e) => setPlace(e.target.value)}
             >
               <option value="">All places</option>
-              {Array.from(new Set(dishes.map((d) => d.place))).map((p) => (
+              {Array.from(
+                new Set(
+                  dishes
+                    .map((d) => d.country || d.place)
+                    .filter(Boolean)
+                    .sort(),
+                ),
+              ).map((p) => (
                 <option key={p}>{p}</option>
               ))}
             </select>
@@ -222,57 +325,32 @@ export default function World() {
               onChange={(e) => setCollection(e.target.value)}
             >
               <option value="">All collections</option>
+              <option>Kitchen Treasures</option>
               <option>Starters</option>
               <option>My cards</option>
             </select>
           </div>
           <div className="flex gap-2 items-center mb-4">
-            <button aria-pressed={!map} onClick={() => setMap(false)}>
-              Gallery
-            </button>
-            <button aria-pressed={map} onClick={() => setMap(true)}>
-              Map
-            </button>
+            {!mine && (
+              <>
+                <button aria-pressed={!map} onClick={() => setMap(false)}>
+                  Gallery
+                </button>
+                <button aria-pressed={map} onClick={() => setMap(true)}>
+                  Map
+                </button>
+              </>
+            )}
             <span aria-live="polite">
               {results.length} {results.length === 1 ? "result" : "results"}
             </span>
           </div>
-          {map && (
-            <div className={styles.map} aria-label="Map of starter kitchens">
-              <div
-                className="flex justify-around pt-3 font-mono text-xs text-ink-2"
-                aria-hidden="true"
-              >
-                <span>120° W</span>
-                <span>0°</span>
-                <span>120° E</span>
-              </div>
-              <div className="absolute top-1/2 w-full border-t border-dashed border-accent/50 text-center text-xs text-accent">
-                Equator
-              </div>
-              {places.map((p) => (
-                <button
-                  key={p.name}
-                  title={
-                    p.name +
-                    " · " +
-                    p.lat +
-                    "° N, " +
-                    Math.abs(p.lon) +
-                    (p.lon < 0 ? "° W" : "° E")
-                  }
-                  aria-pressed={place === p.name}
-                  style={{
-                    left: (p.lon + 180) / 3.6 + "%",
-                    top: (90 - p.lat) / 1.8 + "%",
-                  }}
-                  onClick={() => setPlace(place === p.name ? "" : p.name)}
-                >
-                  ● {p.name.split(",")[0]}
-                </button>
-              ))}
-              <small>Starter kitchens · select a pin to filter</small>
-            </div>
+          {!mine && (
+            <p className={styles.note}>
+              Cook the 12 starters here. Their cooks and stories are fictional.
+              The 194 Kitchen Treasures listings link to Agency for ingredients
+              and steps.
+            </p>
           )}
           {!results.length && (
             <p>
@@ -281,18 +359,25 @@ export default function World() {
                 : "No matches. Try another place or search."}
             </p>
           )}
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className={styles.tiles}>
             {results.map((d) => (
               <article key={d.id} className={styles.tile}>
-                <small>
-                  {complete(d) ? "My cards" : "Starters"} · {d.place}
-                </small>
-                <h3>
-                  <button onClick={() => open(d.id)}>{d.title} ↗</button>
-                </h3>
-                <p>
-                  {complete(d) ? d.credits.at(-1)?.cook : "Morsel on Agency"}
-                </p>
+                <button className={styles.open} onClick={() => open(d.id)}>
+                  {d.art && (
+                    <Image
+                      src={d.art}
+                      alt=""
+                      width={360}
+                      height={240}
+                      unoptimized
+                    />
+                  )}
+                  <small>
+                    {d.place || group(d)} {starterInfo.get(d.id)?.time}
+                  </small>
+                  <strong>{d.title}</strong>
+                  <span>{complete(d) ? d.credits.at(-1)?.cook : d.cook}</span>
+                </button>
                 {bookmark(d.id)}
               </article>
             ))}
