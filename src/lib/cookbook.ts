@@ -12,6 +12,7 @@ type Entry = {
   source?: string;
   country?: string;
   art?: string;
+  detailArt?: string;
   origin?: string;
 };
 export type Credit = {
@@ -61,7 +62,13 @@ export const starters: Card[] = published.map((k) => ({
 }));
 export const catalog: Dish[] = [
   ...starters,
-  ...family.map((k) => ({ ...k, place: "", origin: k.id })),
+  ...family.map((k) => ({
+    ...k,
+    place: "",
+    origin: k.id,
+    art: `/cookbook/family/${k.id}-thumb.webp`,
+    detailArt: `/cookbook/family/${k.id}-full.webp`,
+  })),
 ];
 export function collection(d: Dish) {
   return starterInfo.has(d.id)

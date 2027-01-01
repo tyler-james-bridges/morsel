@@ -1,5 +1,7 @@
 Morsel is a Next.js app for publishing and unlocking paid recipes with wallet-based auth and x402 payments on Base.
 
+The [World cookbook](src/content/world/README.md) includes the starter artwork and Kitchen Treasures gallery. Use [Cover Studio](src/content/world/README.md#cover-studio) to draw new recipe covers locally.
+
 ## Environment
 
 Create a local `.env.local` from `.env.example`.

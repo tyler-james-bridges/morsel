@@ -50,7 +50,8 @@ it("rejects malformed imports", () => {
 });
 
 import { catalog, starters, adoboAmounts } from "./cookbook";
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
+import { createHash } from "node:crypto";
 it("has 206 distinct public credits and 12 complete illustrated starters", () => {
   expect(new Set(catalog.map((d) => d.id)).size).toBe(206);
   expect(
@@ -71,6 +72,30 @@ it("has 206 distinct public credits and 12 complete illustrated starters", () =>
     catalog.filter((d) => matches(d, "yoghurt")),
   );
   expect(adoboAmounts(2, true, true)).toContain("90 ml water");
+});
+it("pairs the verified Kitchen Treasures thumbnails and covers by recipe ID", () => {
+  const files = catalog
+    .filter((d) => d.id.startsWith("kt-"))
+    .flatMap((d) => {
+      const thumb = `${d.id}-thumb.webp`;
+      const full = `${d.id}-full.webp`;
+      expect(d.art).toBe(`/cookbook/family/${thumb}`);
+      expect(d.detailArt).toBe(`/cookbook/family/${full}`);
+      return [thumb, full];
+    })
+    .sort();
+  const dir = "public/cookbook/family/";
+  expect(
+    readdirSync(dir)
+      .filter((f) => f.endsWith(".webp"))
+      .sort(),
+  ).toEqual(files);
+  // Pin the Agency 0.6.2 images together with their ID-based filenames.
+  const hash = createHash("sha256");
+  for (const file of files) hash.update(file).update(readFileSync(dir + file));
+  expect(hash.digest("hex")).toBe(
+    "f53a80f0b05195f9122fea492d15eec6ffe7dcac0f3b87f9535f404ab8ea4e35",
+  );
 });
 it("validates Agency family card credits against the chosen ID", () => {
   const card = {

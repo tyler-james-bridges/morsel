@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "covers": "node tools/cover-studio/cli.mjs",
     "start": "next start",
     "lint": "eslint --max-warnings=0",
     "test": "vitest run",
@@ -32,6 +33,7 @@
     "wagmi": "^2.19.5"
   },
   "devDependencies": {
+    "@napi-rs/canvas": "1.2.1",
     "@playwright/test": "^1.61.1",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",

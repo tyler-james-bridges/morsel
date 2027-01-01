@@ -151,12 +151,12 @@ export default function World() {
           <button onClick={() => open()}>← Browse recipes</button>
           {active.art && (
             <Image
-              src={active.art}
+              src={active.detailArt ?? active.art}
               alt=""
-              width={240}
-              height={180}
+              width={320}
+              height={320}
               unoptimized
-              className="mt-4 rounded-2xl object-cover h-44 w-64"
+              className="mt-4 h-auto w-full max-w-80 rounded-2xl"
             />
           )}
           <h2>{active.title}</h2>
@@ -367,8 +367,8 @@ export default function World() {
                     <Image
                       src={d.art}
                       alt=""
-                      width={360}
-                      height={240}
+                      width={384}
+                      height={d.detailArt ? 296 : 384}
                       unoptimized
                     />
                   )}
