@@ -73,6 +73,14 @@ it("has 206 distinct public credits and 12 complete illustrated starters", () =>
   );
   expect(adoboAmounts(2, true, true)).toContain("90 ml water");
 });
+it("matches the gallery order shown in Agency 0.6.3", () => {
+  const ids = catalog.map((dish) => dish.id);
+  expect(ids.slice(194)).toEqual(starters.map((dish) => dish.id));
+  expect(ids[194]).toBe("chicken-adobo");
+  expect(createHash("sha256").update(JSON.stringify(ids)).digest("hex")).toBe(
+    "8c05d2211827fefbf28a8629976660da004d4c197a8b209eaff90a197bc03176",
+  );
+});
 it("pairs the verified Kitchen Treasures thumbnails and covers by recipe ID", () => {
   const files = catalog
     .filter((d) => d.id.startsWith("kt-"))

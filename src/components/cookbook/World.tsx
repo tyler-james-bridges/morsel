@@ -84,6 +84,25 @@ export default function World() {
       (!collection || collection === group(d)) &&
       matches(d, query),
   );
+  const shelves = mine
+    ? [{ title: "", hint: "", items: results }]
+    : [
+        {
+          title: "Family recipes",
+          hint: "Cook on Agency",
+          items: results.filter((d) => group(d) === "Kitchen Treasures"),
+        },
+        {
+          title: "Starter recipes",
+          hint: "Cook here",
+          items: results.filter((d) => group(d) === "Starters"),
+        },
+        {
+          title: "My cards",
+          hint: "",
+          items: results.filter((d) => group(d) === "My cards"),
+        },
+      ].filter((shelf) => shelf.items.length);
   const points = Object.entries(places);
   function pick(country: string) {
     setPlace(country === place ? "" : country);
@@ -152,6 +171,7 @@ export default function World() {
           {active.art && (
             <Image
               src={active.detailArt ?? active.art}
+              loading="eager"
               alt=""
               width={320}
               height={320}
@@ -294,12 +314,15 @@ export default function World() {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               onKeyDown={(e) => {
-                if (
-                  e.key === "Enter" &&
-                  !e.nativeEvent.isComposing &&
-                  results.length
-                )
-                  open(results[0].id);
+                if (e.key !== "Enter" || e.nativeEvent.isComposing) return;
+                e.preventDefault();
+                if (results.length === 1) open(results[0].id);
+                else
+                  document
+                    .querySelector<HTMLButtonElement>(
+                      "#cookbook article button",
+                    )
+                    ?.focus();
               }}
             />
             <select
@@ -345,13 +368,6 @@ export default function World() {
               {results.length} {results.length === 1 ? "result" : "results"}
             </span>
           </div>
-          {!mine && (
-            <p className={styles.note}>
-              Cook the 12 starters here. Their cooks and stories are fictional.
-              The 194 Kitchen Treasures listings link to Agency for ingredients
-              and steps.
-            </p>
-          )}
           {!results.length && (
             <p>
               {mine && !book.cards.length && !book.bookmarks.length
@@ -359,29 +375,47 @@ export default function World() {
                 : "No matches. Try another place or search."}
             </p>
           )}
-          <div className={styles.tiles}>
-            {results.map((d) => (
-              <article key={d.id} className={styles.tile}>
-                <button className={styles.open} onClick={() => open(d.id)}>
-                  {d.art && (
-                    <Image
-                      src={d.art}
-                      alt=""
-                      width={384}
-                      height={d.detailArt ? 296 : 384}
-                      unoptimized
-                    />
-                  )}
-                  <small>
-                    {d.place || group(d)} {starterInfo.get(d.id)?.time}
-                  </small>
-                  <strong>{d.title}</strong>
-                  <span>{complete(d) ? d.credits.at(-1)?.cook : d.cook}</span>
-                </button>
-                {bookmark(d.id)}
-              </article>
-            ))}
-          </div>
+          {shelves.map(({ title, hint, items }) => (
+            <section key={title} className={styles.shelf}>
+              {title && (
+                <div className={styles.heading}>
+                  <h2>{title}</h2>
+                  {hint && <span>{hint}</span>}
+                </div>
+              )}
+              <div className={styles.tiles}>
+                {items.map((d) => (
+                  <article key={d.id} className={styles.tile}>
+                    <button className={styles.open} onClick={() => open(d.id)}>
+                      {d.art && (
+                        <Image
+                          src={d.art}
+                          loading={d === results[0] ? "eager" : "lazy"}
+                          alt=""
+                          width={384}
+                          height={296}
+                          unoptimized
+                        />
+                      )}
+                      {d.place && <small>{d.place}</small>}
+                      <strong>{d.galleryTitle ?? d.title}</strong>
+                      <span>
+                        {complete(d) ? d.credits.at(-1)?.cook : d.cook}
+                        {starterInfo.has(d.id) &&
+                          ` · ${starterInfo.get(d.id)?.time}`}
+                      </span>
+                    </button>
+                    {bookmark(d.id)}
+                  </article>
+                ))}
+              </div>
+              {title === "Starter recipes" && (
+                <p className={styles.note}>
+                  Starter cooks and stories are fictional.
+                </p>
+              )}
+            </section>
+          ))}
         </>
       )}
       <footer className="flex gap-5 flex-wrap mt-8 border-t pt-5">

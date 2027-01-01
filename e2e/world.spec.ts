@@ -11,6 +11,23 @@ for (const width of [390, 1280]) {
     );
     await page.goto("/");
     const world = page.locator("#cookbook");
+    const opening = world.locator("article img");
+    await expect(opening).toHaveCount(206);
+    await expect(opening.first()).toBeInViewport();
+    expect(
+      await opening.evaluateAll((images) =>
+        images
+          .slice(0, 4)
+          .map((image) =>
+            new URL((image as HTMLImageElement).src).pathname.split("/").pop(),
+          ),
+      ),
+    ).toEqual([
+      "kt-57-chicken-kelaguen-guamanian-cold-chicken-salad-thumb.webp",
+      "kt-43-siopao-asado-steamed-buns-thumb.webp",
+      "kt-19-mango-salsa-thumb.webp",
+      "kt-195-cassava-bibingka-thumb.webp",
+    ]);
     const click = (name: string) =>
       world.getByRole("button", { name, exact: true }).click();
     await world
@@ -95,16 +112,23 @@ test("the two adobos have independent attribution and progress", async ({
   await expect(w.getByText("2 results")).toBeVisible();
   const familyCover = "/cookbook/family/kt-115-chicken-adobo";
   const images = w.locator("article img");
-  await expect(images.first()).toHaveAttribute(
-    "src",
-    "/cookbook/chicken-adobo.webp",
-  );
   await expect(images.last()).toHaveAttribute(
     "src",
-    `${familyCover}-thumb.webp`,
+    /\/cookbook\/chicken-adobo\.webp(?:\?|$)/,
+  );
+  await expect(images.first()).toHaveAttribute(
+    "src",
+    new RegExp(`${familyCover}-thumb\\.webp(?:\\?|$)`),
   );
   await search.press("Enter");
-  await expect(images).toHaveAttribute("src", "/cookbook/chicken-adobo.webp");
+  await expect(
+    w.getByRole("button", { name: /Chicken Adobo.*Irene/ }),
+  ).toBeFocused();
+  await w.getByRole("button", { name: /Chicken adobo.*Lina/ }).click();
+  await expect(images).toHaveAttribute(
+    "src",
+    /\/cookbook\/chicken-adobo\.webp(?:\?|$)/,
+  );
   await expect(
     w.getByRole("link", { name: /Say thanks to Lina/ }),
   ).toHaveAttribute("href", /\?r=chicken-adobo&view=thanks$/);
@@ -116,9 +140,11 @@ test("the two adobos have independent attribution and progress", async ({
   await click("Show tips");
   await click("← Browse recipes");
   await w.getByRole("button", { name: /Chicken Adobo.*Irene/ }).click();
-  await expect(images).toHaveAttribute("src", `${familyCover}-full.webp`);
+  const full = new RegExp(`${familyCover}-full\\.webp(?:\\?|$)`);
+  await expect(images).toHaveAttribute("src", full);
   await page.reload();
-  await expect(images).toHaveAttribute("src", `${familyCover}-full.webp`);
+  await expect(images).toHaveCount(1);
+  await expect(images).toHaveAttribute("src", full);
   await expect(images).toHaveJSProperty("naturalWidth", 960);
   await expect(
     w.getByRole("link", { name: /Say thanks to Irene/ }),
