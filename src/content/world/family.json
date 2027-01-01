@@ -1,9 +1,153 @@
 [
   {
+    "id": "kt-57-chicken-kelaguen-guamanian-cold-chicken-salad",
+    "title": "Chicken Kelaguen (Guamanian Cold Chicken Salad)",
+    "galleryTitle": "Chicken Kelaguen",
+    "cook": "Toy Flores",
+    "source": "Kitchen Treasures (2020), pp. 57–58"
+  },
+  {
+    "id": "kt-43-siopao-asado-steamed-buns",
+    "title": "Siopao Asado (Steamed Buns)",
+    "galleryTitle": "Siopao Asado",
+    "cook": "Lyn Becker",
+    "source": "Kitchen Treasures (2020), pp. 43–44"
+  },
+  {
+    "id": "kt-19-mango-salsa",
+    "title": "Mango Salsa",
+    "cook": "Lyn Becker",
+    "source": "Kitchen Treasures (2020), p. 19"
+  },
+  {
+    "id": "kt-195-cassava-bibingka",
+    "title": "Cassava Bibingka",
+    "cook": "Lyn Becker",
+    "source": "Kitchen Treasures (2020), p. 195"
+  },
+  {
+    "id": "kt-73-beef-sinigang-beef-tamarind-stew",
+    "title": "Beef Sinigang (Beef Tamarind Stew)",
+    "galleryTitle": "Beef Sinigang",
+    "cook": "Tom Loyola",
+    "source": "Kitchen Treasures (2020), p. 73"
+  },
+  {
+    "id": "kt-41-jordan-marsh-blueberry-muffins",
+    "title": "Jordan Marsh Blueberry Muffins",
+    "cook": "Deborah Slicis-PBSC",
+    "source": "Kitchen Treasures (2020), p. 41"
+  },
+  {
+    "id": "kt-94-bulgogi-korean-bbq-beef",
+    "title": "Bulgogi (Korean BBQ Beef)",
+    "galleryTitle": "Bulgogi",
+    "cook": "Lyn Becker",
+    "source": "Kitchen Treasures (2020), p. 94"
+  },
+  {
+    "id": "kt-25-watermelon-salsa",
+    "title": "Watermelon Salsa",
+    "cook": "Ce Ann Ruta-Kewl Trax",
+    "source": "Kitchen Treasures (2020), p. 25"
+  },
+  {
+    "id": "kt-171-guamanian-shrimp-patties",
+    "title": "Guamanian Shrimp Patties",
+    "cook": "Lyn Becker",
+    "source": "Kitchen Treasures (2020), p. 171 · Adapted for Morsel"
+  },
+  {
+    "id": "kt-216-manha-tatiyas-young-coconut-tortilla",
+    "title": "Månha Tatiyas (Young Coconut Tortilla)",
+    "galleryTitle": "Månha Tatiyas",
+    "cook": "Aprilyn Flores Villaflor",
+    "source": "Kitchen Treasures (2020), pp. 216–217"
+  },
+  {
+    "id": "kt-158-sushi-from-the-complete-asian-cookbook",
+    "title": "Sushi",
+    "cook": "Lyn Becker",
+    "source": "Kitchen Treasures (2020), pp. 158–159 · The Complete Asian Cookbook · Adapted for Morsel"
+  },
+  {
+    "id": "kt-224-pineapple-upside-down-cake",
+    "title": "Pineapple Upside Down Cake",
+    "cook": "Josh Becker",
+    "source": "Kitchen Treasures (2020), pp. 224–225"
+  },
+  {
+    "id": "kt-115-chicken-adobo",
+    "title": "Chicken Adobo",
+    "cook": "Irene Manuel",
+    "source": "Kitchen Treasures (2020), p. 115 · Adapted for Morsel"
+  },
+  {
+    "id": "kt-46-sourdough-bread",
+    "title": "Sourdough Bread",
+    "cook": "Josh Becker",
+    "source": "Kitchen Treasures (2020), pp. 46–49"
+  },
+  {
+    "id": "kt-66-strawberry-spinach-salad",
+    "title": "Strawberry Spinach Salad",
+    "cook": "Kristin Klemann",
+    "source": "Kitchen Treasures (2020), pp. 66–67"
+  },
+  {
+    "id": "kt-17-guamanian-empanadas",
+    "title": "Guamanian Empanadas",
+    "cook": "Lyn Becker",
+    "source": "Kitchen Treasures (2020), pp. 17–18"
+  },
+  {
+    "id": "kt-11-eggnog",
+    "title": "Eggnog",
+    "cook": "Josh Becker",
+    "source": "Kitchen Treasures (2020), p. 11"
+  },
+  {
+    "id": "kt-139-chapchae-korean-sweet-potato-starch-noodles-stir-fry",
+    "title": "Chapchae (Korean Sweet Potato Starch Noodles Stir Fry)",
+    "galleryTitle": "Chapchae",
+    "cook": "Susan Flores",
+    "source": "Kitchen Treasures (2020), pp. 139–140"
+  },
+  {
+    "id": "kt-235-vegan-blueberry-lemon-cake",
+    "title": "Vegan Blueberry Lemon Cake",
+    "cook": "Tyler James-Bridges",
+    "source": "Kitchen Treasures (2020), pp. 235–236"
+  },
+  {
+    "id": "kt-99-guamanian-style-bbq-pork-ribs",
+    "title": "Guamanian Style BBQ Pork Ribs",
+    "cook": "Toy Flores",
+    "source": "Kitchen Treasures (2020), pp. 99–100 · Adapted for Morsel"
+  },
+  {
+    "id": "kt-83-potato-leek-soup",
+    "title": "Potato Leek Soup",
+    "cook": "Debbie D'Amore Beres-PBSC",
+    "source": "Kitchen Treasures (2020), pp. 83–84"
+  },
+  {
     "id": "kt-11-espresso-martini",
     "title": "Espresso Martini",
     "cook": "Jan O'Bryan-Wilson-CRHP",
     "source": "Kitchen Treasures (2020), pp. 11–12"
+  },
+  {
+    "id": "kt-36-guamanian-flour-tortillas",
+    "title": "Guamanian Flour Tortillas",
+    "cook": "Jianell Present",
+    "source": "Kitchen Treasures (2020), pp. 36–37"
+  },
+  {
+    "id": "kt-75-corn-and-asparagus-chowder",
+    "title": "Corn and Asparagus Chowder",
+    "cook": "Toy Flores",
+    "source": "Kitchen Treasures (2020), p. 75"
   },
   {
     "id": "kt-12-uncle-tom-s-hot-toddy",
@@ -60,12 +204,6 @@
     "source": "Kitchen Treasures (2020), p. 18"
   },
   {
-    "id": "kt-19-mango-salsa",
-    "title": "Mango Salsa",
-    "cook": "Lyn Becker",
-    "source": "Kitchen Treasures (2020), p. 19"
-  },
-  {
     "id": "kt-19-marinated-mushrooms",
     "title": "Marinated Mushrooms",
     "cook": "Lyn Becker",
@@ -102,12 +240,6 @@
     "source": "Kitchen Treasures (2020), p. 25"
   },
   {
-    "id": "kt-25-watermelon-salsa",
-    "title": "Watermelon Salsa",
-    "cook": "Ce Ann Ruta-Kewl Trax",
-    "source": "Kitchen Treasures (2020), p. 25"
-  },
-  {
     "id": "kt-29-aunt-sarah-s-banana-bread",
     "title": "Aunt Sarah's Banana Bread",
     "cook": "Sue CasaSanta-CRHP",
@@ -130,12 +262,6 @@
     "title": "Grandma's Flaky Buttermilk Biscuits",
     "cook": "Lyn Becker",
     "source": "Kitchen Treasures (2020), pp. 35–36"
-  },
-  {
-    "id": "kt-36-guamanian-flour-tortillas",
-    "title": "Guamanian Flour Tortillas",
-    "cook": "Jianell Present",
-    "source": "Kitchen Treasures (2020), pp. 36–37"
   },
   {
     "id": "kt-37-hawaiian-mango-bread",
@@ -234,12 +360,6 @@
     "source": "Kitchen Treasures (2020), p. 66"
   },
   {
-    "id": "kt-66-strawberry-spinach-salad",
-    "title": "Strawberry Spinach Salad",
-    "cook": "Kristin Klemann",
-    "source": "Kitchen Treasures (2020), pp. 66–67"
-  },
-  {
     "id": "kt-67-summer-fruit-with-wine-and-mint",
     "title": "Summer Fruit with Wine and Mint",
     "cook": "Lyn Becker",
@@ -250,12 +370,6 @@
     "title": "Sweet and Sour Sauce",
     "cook": "Lyn Becker",
     "source": "Kitchen Treasures (2020), p. 68 · Adapted for Morsel"
-  },
-  {
-    "id": "kt-75-corn-and-asparagus-chowder",
-    "title": "Corn and Asparagus Chowder",
-    "cook": "Toy Flores",
-    "source": "Kitchen Treasures (2020), p. 75"
   },
   {
     "id": "kt-76-creamy-broccoli-soup",
@@ -274,12 +388,6 @@
     "title": "Four Bean, Four Meat Chili",
     "cook": "Lyn Becker",
     "source": "Kitchen Treasures (2020), pp. 80–81"
-  },
-  {
-    "id": "kt-83-potato-leek-soup",
-    "title": "Potato Leek Soup",
-    "cook": "Debbie D'Amore Beres-PBSC",
-    "source": "Kitchen Treasures (2020), pp. 83–84"
   },
   {
     "id": "kt-86-white-chili",
@@ -348,12 +456,6 @@
     "source": "Kitchen Treasures (2020), p. 110"
   },
   {
-    "id": "kt-115-chicken-adobo",
-    "title": "Chicken Adobo",
-    "cook": "Irene Manuel",
-    "source": "Kitchen Treasures (2020), p. 115 · Adapted for Morsel"
-  },
-  {
     "id": "kt-117-honey-mustard-salmon-and-rainbow-veggies",
     "title": "Honey Mustard Salmon and Rainbow Veggies",
     "cook": "Catrina Flickinger",
@@ -412,12 +514,6 @@
     "title": "Alice's Reuben Casserole",
     "cook": "Gloria Becker",
     "source": "Kitchen Treasures (2020), p. 138"
-  },
-  {
-    "id": "kt-139-chapchae-korean-sweet-potato-starch-noodles-stir-fry",
-    "title": "Chapchae (Korean Sweet Potato Starch Noodles Stir Fry)",
-    "cook": "Susan Flores",
-    "source": "Kitchen Treasures (2020), pp. 139–140"
   },
   {
     "id": "kt-141-chicken-cordon-bleu-casserole",
@@ -526,12 +622,6 @@
     "title": "Green Beans Almondine",
     "cook": "Lyn Becker",
     "source": "Kitchen Treasures (2020), pp. 169–170"
-  },
-  {
-    "id": "kt-171-guamanian-shrimp-patties",
-    "title": "Guamanian Shrimp Patties",
-    "cook": "Lyn Becker",
-    "source": "Kitchen Treasures (2020), p. 171 · Adapted for Morsel"
   },
   {
     "id": "kt-175-oven-roasted-asparagus-serves-4",
@@ -656,6 +746,7 @@
   {
     "id": "kt-209-ginataang-langka-jackfruit-coconut-dessert",
     "title": "Ginataang Langka (Jackfruit/Coconut Dessert)",
+    "galleryTitle": "Ginataang Langka",
     "cook": "Nellie Loyola",
     "source": "Kitchen Treasures (2020), pp. 209–210"
   },
@@ -688,12 +779,6 @@
     "title": "Pecan Shortbread Cookies",
     "cook": "Debbie D'Amore Beres-PBSC",
     "source": "Kitchen Treasures (2020), p. 222"
-  },
-  {
-    "id": "kt-224-pineapple-upside-down-cake",
-    "title": "Pineapple Upside Down Cake",
-    "cook": "Josh Becker",
-    "source": "Kitchen Treasures (2020), pp. 224–225"
   },
   {
     "id": "kt-225-poppy-seed-loaf-delight",
@@ -768,18 +853,6 @@
     "source": "Kitchen Treasures (2020), p. 246"
   },
   {
-    "id": "kt-11-eggnog",
-    "title": "Eggnog",
-    "cook": "Josh Becker",
-    "source": "Kitchen Treasures (2020), p. 11"
-  },
-  {
-    "id": "kt-17-guamanian-empanadas",
-    "title": "Guamanian Empanadas",
-    "cook": "Lyn Becker",
-    "source": "Kitchen Treasures (2020), pp. 17–18"
-  },
-  {
     "id": "kt-24-shrimp-appetizer-spread",
     "title": "Shrimp Appetizer Spread",
     "cook": "Gloria Becker",
@@ -816,46 +889,16 @@
     "source": "Kitchen Treasures (2020), pp. 38–39"
   },
   {
-    "id": "kt-41-jordan-marsh-blueberry-muffins",
-    "title": "Jordan Marsh Blueberry Muffins",
-    "cook": "Deborah Slicis-PBSC",
-    "source": "Kitchen Treasures (2020), p. 41"
-  },
-  {
-    "id": "kt-43-siopao-asado-steamed-buns",
-    "title": "Siopao Asado (Steamed Buns)",
-    "cook": "Lyn Becker",
-    "source": "Kitchen Treasures (2020), pp. 43–44"
-  },
-  {
-    "id": "kt-46-sourdough-bread",
-    "title": "Sourdough Bread",
-    "cook": "Josh Becker",
-    "source": "Kitchen Treasures (2020), pp. 46–49"
-  },
-  {
     "id": "kt-55-barbecue-sauce-oriental-style",
     "title": "Soy Barbecue Sauce",
     "cook": "Sue CasaSanta-CRHP",
     "source": "Kitchen Treasures (2020), p. 55"
   },
   {
-    "id": "kt-57-chicken-kelaguen-guamanian-cold-chicken-salad",
-    "title": "Chicken Kelaguen (Guamanian Cold Chicken Salad)",
-    "cook": "Toy Flores",
-    "source": "Kitchen Treasures (2020), pp. 57–58"
-  },
-  {
     "id": "kt-62-italian-pasta-salad",
     "title": "Italian Pasta Salad",
     "cook": "Debbie D'Amore Beres-PBSC",
     "source": "Kitchen Treasures (2020), p. 62"
-  },
-  {
-    "id": "kt-73-beef-sinigang-beef-tamarind-stew",
-    "title": "Beef Sinigang (Beef Tamarind Stew)",
-    "cook": "Tom Loyola",
-    "source": "Kitchen Treasures (2020), p. 73"
   },
   {
     "id": "kt-74-chick-pea-and-potato-curry-eatingwell-com",
@@ -894,26 +937,15 @@
     "source": "Kitchen Treasures (2020), pp. 91–92"
   },
   {
-    "id": "kt-94-bulgogi-korean-bbq-beef",
-    "title": "Bulgogi (Korean BBQ Beef)",
-    "cook": "Lyn Becker",
-    "source": "Kitchen Treasures (2020), p. 94"
-  },
-  {
     "id": "kt-95-cheaters-carnitas",
     "title": "Cheaters Carnitas",
     "cook": "June Flores",
     "source": "Kitchen Treasures (2020), p. 95"
   },
   {
-    "id": "kt-99-guamanian-style-bbq-pork-ribs",
-    "title": "Guamanian Style BBQ Pork Ribs",
-    "cook": "Toy Flores",
-    "source": "Kitchen Treasures (2020), pp. 99–100 · Adapted for Morsel"
-  },
-  {
     "id": "kt-101-korean-style-bbq-short-ribs-kalbi",
     "title": "Korean Style BBQ Short Ribs (Kalbi)",
+    "galleryTitle": "Korean Style BBQ Short Ribs",
     "cook": "Toy Flores",
     "source": "Kitchen Treasures (2020), pp. 101–102"
   },
@@ -1014,12 +1046,6 @@
     "source": "Kitchen Treasures (2020), pp. 157–158"
   },
   {
-    "id": "kt-158-sushi-from-the-complete-asian-cookbook",
-    "title": "Sushi",
-    "cook": "Lyn Becker",
-    "source": "Kitchen Treasures (2020), pp. 158–159 · The Complete Asian Cookbook · Adapted for Morsel"
-  },
-  {
     "id": "kt-165-alice-s-baked-beans",
     "title": "Alice's Baked Beans",
     "cook": "Gloria Becker",
@@ -1062,12 +1088,6 @@
     "source": "Kitchen Treasures (2020), p. 192 · Clean & Delicious"
   },
   {
-    "id": "kt-195-cassava-bibingka",
-    "title": "Cassava Bibingka",
-    "cook": "Lyn Becker",
-    "source": "Kitchen Treasures (2020), p. 195"
-  },
-  {
     "id": "kt-196-chocolate-gem-cookies-vegan",
     "title": "Chocolate \"Gem\" Cookies (Vegan)",
     "cook": "Tyler James-Bridges",
@@ -1096,12 +1116,6 @@
     "title": "Kolackis",
     "cook": "Kay Nowak-CRHP",
     "source": "Kitchen Treasures (2020), pp. 214–215"
-  },
-  {
-    "id": "kt-216-manha-tatiyas-young-coconut-tortilla",
-    "title": "Månha Tatiyas (Young Coconut Tortilla)",
-    "cook": "Aprilyn Flores Villaflor",
-    "source": "Kitchen Treasures (2020), pp. 216–217"
   },
   {
     "id": "kt-218-mochiko-cake",
@@ -1144,12 +1158,6 @@
     "title": "Swedish Nut Cake",
     "cook": "Lyn Becker",
     "source": "Kitchen Treasures (2020), p. 232"
-  },
-  {
-    "id": "kt-235-vegan-blueberry-lemon-cake",
-    "title": "Vegan Blueberry Lemon Cake",
-    "cook": "Tyler James-Bridges",
-    "source": "Kitchen Treasures (2020), pp. 235–236"
   },
   {
     "id": "kt-241-alton-brown-s-granola",

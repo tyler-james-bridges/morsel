@@ -1,31 +1,31 @@
 [
   {
-    "id": "banana-fritters",
-    "name": "Banana fritters",
+    "id": "chicken-adobo",
+    "name": "Chicken adobo",
     "cook": "Lina Reyes",
     "place": "Cebu City",
     "country": "Philippines",
-    "subtitle": "Sliced saba in a crisp jacket",
-    "time": "20 min",
-    "story": "On rainy afternoons Lina sets a plate by the kitchen window. Her father liked to see the fruit inside each fritter, so she still cuts the bananas lengthwise and leaves them whole.",
+    "time": "45 min",
+    "subtitle": "Chicken thighs in a soy and vinegar glaze",
+    "story": "Dad always saved the last spoonful of sauce for his rice. I make sure there’s extra.",
     "steps": [
       [
-        "Slice, don’t mash",
-        "2 ripe saba bananas",
-        "Peel the bananas. Cut each lengthwise into three flat slices. Keep the slices intact so there is fruit in every bite.",
-        "Three long slices with flat faces."
+        "Brown the chicken",
+        "4 chicken thighs",
+        "Pat the thighs dry. Lay them skin-side down in a skillet over medium heat. Once golden and easy to lift, turn them over.",
+        "Golden skin releases easily."
       ],
       [
-        "Coat each slice",
-        "⅓ cup flour · pinch of salt · ¼ cup water",
-        "Whisk the flour, salt and water until smooth. Dip each slice, then lift it so excess batter drips back into the bowl.",
-        "A thin coat still shows the banana’s outline."
+        "Braise gently",
+        "4 tbsp soy sauce · 4 tbsp cane vinegar · 180 ml water · 8 cloves crushed garlic · 1 tsp black peppercorns · 2 bay leaves",
+        "Add the crushed garlic, soy sauce, vinegar, water, bay and pepper. Bring to a boil. Cover and simmer gently until the thickest part of each thigh reaches 165°F (74°C), away from bone.",
+        "Check every thigh with a food thermometer."
       ],
       [
-        "Fry until golden",
-        "Neutral oil, enough for a shallow layer",
-        "Heat the oil over medium heat. Lower slices in gently, in batches. Turn once the underside is golden, about 2 minutes per side. Drain and cool slightly.",
-        "Golden edges and a crisp, set surface."
+        "Reduce the sauce",
+        "Braising liquid",
+        "Move the cooked chicken to a plate. Simmer the sauce uncovered, stirring occasionally. Coat the thighs in the glaze and serve over rice.",
+        "The glaze coats the chicken."
       ]
     ]
   },
@@ -60,32 +60,32 @@
     ]
   },
   {
-    "id": "chicken-adobo",
-    "name": "Chicken adobo",
+    "id": "banana-fritters",
+    "name": "Banana fritters",
     "cook": "Lina Reyes",
     "place": "Cebu City",
     "country": "Philippines",
-    "time": "45 min",
-    "subtitle": "Chicken thighs in a soy and vinegar glaze",
-    "story": "Dad always saved the last spoonful of sauce for his rice. I make sure there’s extra.",
+    "subtitle": "Sliced saba in a crisp jacket",
+    "time": "20 min",
+    "story": "On rainy afternoons Lina sets a plate by the kitchen window. Her father liked to see the fruit inside each fritter, so she still cuts the bananas lengthwise and leaves them whole.",
     "steps": [
       [
-        "Brown the chicken",
-        "4 chicken thighs",
-        "Pat the thighs dry. Lay them skin-side down in a skillet over medium heat. Once golden and easy to lift, turn them over.",
-        "Golden skin releases easily."
+        "Slice, don’t mash",
+        "2 ripe saba bananas",
+        "Peel the bananas. Cut each lengthwise into three flat slices. Keep the slices intact so there is fruit in every bite.",
+        "Three long slices with flat faces."
       ],
       [
-        "Braise gently",
-        "4 tbsp soy sauce · 4 tbsp cane vinegar · 180 ml water · 8 cloves crushed garlic · 1 tsp black peppercorns · 2 bay leaves",
-        "Add the crushed garlic, soy sauce, vinegar, water, bay and pepper. Bring to a boil. Cover and simmer gently until the thickest part of each thigh reaches 165°F (74°C), away from bone.",
-        "Check every thigh with a food thermometer."
+        "Coat each slice",
+        "⅓ cup flour · pinch of salt · ¼ cup water",
+        "Whisk the flour, salt and water until smooth. Dip each slice, then lift it so excess batter drips back into the bowl.",
+        "A thin coat still shows the banana’s outline."
       ],
       [
-        "Reduce the sauce",
-        "Braising liquid",
-        "Move the cooked chicken to a plate. Simmer the sauce uncovered, stirring occasionally. Coat the thighs in the glaze and serve over rice.",
-        "The glaze coats the chicken."
+        "Fry until golden",
+        "Neutral oil, enough for a shallow layer",
+        "Heat the oil over medium heat. Lower slices in gently, in batches. Turn once the underside is golden, about 2 minutes per side. Drain and cool slightly.",
+        "Golden edges and a crisp, set surface."
       ]
     ]
   },

@@ -7,6 +7,7 @@ export const feedback =
 type Entry = {
   id: string;
   title: string;
+  galleryTitle?: string;
   place: string;
   cook?: string;
   source?: string;
@@ -61,7 +62,6 @@ export const starters: Card[] = published.map((k) => ({
   ],
 }));
 export const catalog: Dish[] = [
-  ...starters,
   ...family.map((k) => ({
     ...k,
     place: "",
@@ -69,6 +69,7 @@ export const catalog: Dish[] = [
     art: `/cookbook/family/${k.id}-thumb.webp`,
     detailArt: `/cookbook/family/${k.id}-full.webp`,
   })),
+  ...starters,
 ];
 export function collection(d: Dish) {
   return starterInfo.has(d.id)

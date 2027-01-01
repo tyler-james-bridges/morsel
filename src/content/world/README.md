@@ -1,6 +1,6 @@
 # World cookbook
 
-This directory contains public catalog fields for [Morsel v0.6.2](https://app.agency/@tyler/morsel).
+This directory contains public catalog fields in the gallery order of [Morsel v0.6.3](https://app.agency/@tyler/morsel). Keep the 24 featured illustrations first in `family.json`, followed by the other family entries. The starter gallery follows in `starters.json` order.
 
 - `starters.json` holds 12 published dishes. The bylines and stories are fictional. Each step has a title, ingredients, method and cue. Chicken adobo alone has a published portion calculator. A null serving count preserves fixed quantities.
 - `places.json` uses the published map positions for those starters. Artwork in `public/cookbook` includes the three starter photos, nine rendered plate illustrations and the equirectangular land layer.
