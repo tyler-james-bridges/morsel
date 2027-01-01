@@ -141,8 +141,7 @@
 }
 .open img {
   width: 100%;
-  aspect-ratio: 1.55;
-  object-fit: cover;
+  height: auto;
 }
 .open :is(small, strong, span) {
   padding: 0 1rem;

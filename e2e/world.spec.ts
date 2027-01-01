@@ -93,7 +93,18 @@ test("the two adobos have independent attribution and progress", async ({
   const search = w.getByRole("searchbox");
   await search.fill("chicken adobo");
   await expect(w.getByText("2 results")).toBeVisible();
+  const familyCover = "/cookbook/family/kt-115-chicken-adobo";
+  const images = w.locator("article img");
+  await expect(images.first()).toHaveAttribute(
+    "src",
+    "/cookbook/chicken-adobo.webp",
+  );
+  await expect(images.last()).toHaveAttribute(
+    "src",
+    `${familyCover}-thumb.webp`,
+  );
   await search.press("Enter");
+  await expect(images).toHaveAttribute("src", "/cookbook/chicken-adobo.webp");
   await expect(
     w.getByRole("link", { name: /Say thanks to Lina/ }),
   ).toHaveAttribute("href", /\?r=chicken-adobo&view=thanks$/);
@@ -105,7 +116,10 @@ test("the two adobos have independent attribution and progress", async ({
   await click("Show tips");
   await click("← Browse recipes");
   await w.getByRole("button", { name: /Chicken Adobo.*Irene/ }).click();
+  await expect(images).toHaveAttribute("src", `${familyCover}-full.webp`);
   await page.reload();
+  await expect(images).toHaveAttribute("src", `${familyCover}-full.webp`);
+  await expect(images).toHaveJSProperty("naturalWidth", 960);
   await expect(
     w.getByRole("link", { name: /Say thanks to Irene/ }),
   ).toHaveAttribute("href", /\?r=kt-115-chicken-adobo&view=thanks$/);
