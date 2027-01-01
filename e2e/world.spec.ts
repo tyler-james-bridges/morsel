@@ -1,14 +1,129 @@
 import { test, expect } from "@playwright/test";
+import { catalog } from "../src/lib/cookbook";
+
+test.beforeEach(async ({ page }) => {
+  await page.route("**/api/feed**", (route) =>
+    route.fulfill({ json: { recipes: [], nextCursor: null } }),
+  );
+  await page.route("**/api/creators/top", (route) =>
+    route.fulfill({ json: [] }),
+  );
+});
+
+for (const width of [320, 390, 768, 1280]) {
+  test("Agency gallery at " + width, async ({ page }) => {
+    const errors: string[] = [];
+    page.on("pageerror", (error) => errors.push(error.message));
+    page.on("console", (message) => {
+      if (
+        message.type() === "error" &&
+        /hydrat|react error #418/i.test(message.text())
+      )
+        errors.push(message.text());
+    });
+    page.on("response", (response) => {
+      if (
+        response.status() >= 400 &&
+        new URL(response.url()).pathname.startsWith("/cookbook/")
+      )
+        errors.push(response.status() + " " + response.url());
+    });
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto("/");
+    const world = page.locator("#cookbook");
+    const shelves = world.locator("section");
+    await expect(shelves.locator("h2")).toHaveText([
+      "Family recipes",
+      "Starter recipes",
+    ]);
+    await expect(shelves.first().locator("article")).toHaveCount(194);
+    await expect(shelves.last().locator("article")).toHaveCount(12);
+    const images = world.locator("article img");
+    await expect(images).toHaveCount(206);
+    await expect(images.first()).toBeInViewport();
+    await expect(world.locator("article strong")).toHaveText(
+      catalog.map((dish) => dish.galleryTitle ?? dish.title),
+    );
+    const covers = await images.evaluateAll((nodes: HTMLImageElement[]) =>
+      nodes.map((img) => {
+        const { width, height } = img.getBoundingClientRect();
+        return {
+          path: new URL(img.src).pathname,
+          loading: img.loading,
+          framed: width > 0 && Math.abs(height - (width * 296) / 384) < 1,
+        };
+      }),
+    );
+    expect(covers).toEqual(
+      catalog.map((dish, i) => ({
+        path: dish.art,
+        loading: i === 0 ? "eager" : "lazy",
+        framed: true,
+      })),
+    );
+    if (width === 390 || width === 1280) {
+      // Bring each lazy image into view without changing its loading policy.
+      await images.evaluateAll(async (nodes: HTMLImageElement[]) => {
+        for (const img of nodes) {
+          if (!img.complete) {
+            // Scrolling queues lazy loading. Wait for the request before decoding.
+            await new Promise<void>((resolve, reject) => {
+              img.addEventListener("load", () => resolve(), { once: true });
+              img.addEventListener(
+                "error",
+                () => reject(new Error("Cannot load " + img.src)),
+                { once: true },
+              );
+              img.scrollIntoView({ block: "center" });
+            });
+          }
+          await img.decode().catch(() => {
+            throw new Error("Cannot decode " + img.src);
+          });
+        }
+      });
+    }
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBeLessThanOrEqual(width);
+    expect(errors).toEqual([]);
+  });
+}
+
+test("short gallery labels open the full credited family recipes", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const world = page.locator("#cookbook");
+  for (const dish of catalog) {
+    if (!dish.galleryTitle) continue;
+    await world.getByText(dish.galleryTitle, { exact: true }).click();
+    await expect(
+      world.getByRole("heading", { name: dish.title, exact: true }),
+    ).toBeVisible();
+    await expect(
+      world.getByText("By " + dish.cook + " · " + dish.source, {
+        exact: false,
+      }),
+    ).toBeVisible();
+    await expect(
+      world.getByRole("link", { name: "open Morsel on Agency" }),
+    ).toHaveAttribute("href", "https://app.agency/@tyler/morsel");
+    const cover = world.locator("article img");
+    await expect(cover).toHaveJSProperty("naturalWidth", 960);
+    await expect(cover).toHaveJSProperty("naturalHeight", 960);
+    expect(
+      await cover.evaluate(
+        (img: HTMLImageElement) => new URL(img.src).pathname,
+      ),
+    ).toBe(dish.detailArt);
+    await world.getByRole("button", { name: "← Browse recipes" }).click();
+  }
+});
 
 for (const width of [390, 1280]) {
   test("private cookbook at " + width, async ({ page }) => {
     await page.setViewportSize({ width, height: 844 });
-    await page.route("**/api/feed**", (route) =>
-      route.fulfill({ json: { recipes: [], nextCursor: null } }),
-    );
-    await page.route("**/api/creators/top", (route) =>
-      route.fulfill({ json: [] }),
-    );
     await page.goto("/");
     const world = page.locator("#cookbook");
     const opening = world.locator("article img");
@@ -99,10 +214,6 @@ for (const width of [390, 1280]) {
 test("the two adobos have independent attribution and progress", async ({
   page,
 }) => {
-  await page.route("**/api/feed**", (r) =>
-    r.fulfill({ json: { recipes: [], nextCursor: null } }),
-  );
-  await page.route("**/api/creators/top", (r) => r.fulfill({ json: [] }));
   await page.goto("/");
   const w = page.locator("#cookbook");
   const click = (name: string) =>
@@ -132,6 +243,12 @@ test("the two adobos have independent attribution and progress", async ({
   await expect(
     w.getByRole("link", { name: /Say thanks to Lina/ }),
   ).toHaveAttribute("href", /\?r=chicken-adobo&view=thanks$/);
+  const starter = await images.evaluate(async (img: HTMLImageElement) => {
+    await img.decode();
+    return { width: img.width, height: img.height };
+  });
+  expect(starter.width).toBeGreaterThan(0);
+  expect(starter.height).toBe(starter.width);
   await click("Decrease servings");
   await click("Decrease servings");
   await click("Rice vinegar");

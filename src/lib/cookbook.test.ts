@@ -81,6 +81,25 @@ it("matches the gallery order shown in Agency 0.6.3", () => {
     "8c05d2211827fefbf28a8629976660da004d4c197a8b209eaff90a197bc03176",
   );
 });
+it("keeps the eight abbreviated labels separate from full titles and credits", () => {
+  const abbreviated = catalog.filter((dish) => dish.galleryTitle);
+  expect(
+    abbreviated.map(({ galleryTitle, cook }) => [galleryTitle, cook]),
+  ).toEqual([
+    ["Chicken Kelaguen", "Toy Flores"],
+    ["Siopao Asado", "Lyn Becker"],
+    ["Beef Sinigang", "Tom Loyola"],
+    ["Bulgogi", "Lyn Becker"],
+    ["Månha Tatiyas", "Aprilyn Flores Villaflor"],
+    ["Chapchae", "Susan Flores"],
+    ["Ginataang Langka", "Nellie Loyola"],
+    ["Korean Style BBQ Short Ribs", "Toy Flores"],
+  ]);
+  for (const dish of abbreviated) {
+    expect(dish.title).toContain(dish.galleryTitle + " (");
+    expect(dish.title).toMatch(/.+\)$/);
+  }
+});
 it("pairs the verified Kitchen Treasures thumbnails and covers by recipe ID", () => {
   const files = catalog
     .filter((d) => d.id.startsWith("kt-"))
